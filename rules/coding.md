@@ -10,9 +10,20 @@
 - Never reconstruct markdown via sed pipelines. `grep -v '^$'`
   strips blank lines and destroys formatting. Use targeted
   str_replace on the original file.
+
+## Comments
+- Your code should be readable without comments. Do NOT narrate
+  your code with comments or docstrings.
 - No organizing comments (`# --- Setup ---`, `# Initialize`,
   `# Helper functions`). Code structure should be self-evident
   from naming and grouping.
 - Do comment tricky logic, non-obvious invariants, and
   workarounds. If you had to think hard about why the code is
-  correct, the next reader will too.
+  correct, the next reader will too. Keep these comments short
+  and to a minimum.
+
+## Testing
+- Tests should test behavior, NOT implementation.
+- Keep tests focused on the most important behaviors. Each test
+  added bloats review diffs, requires maintenance, and costs CI
+  cycles.
