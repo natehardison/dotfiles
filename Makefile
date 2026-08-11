@@ -137,14 +137,21 @@ bin:
 .PHONY: claude
 claude:
 	$(Q)echo "==> claude"
-	$(Q)mkdir -p $(HOME)/.claude/rules
+	$(Q)mkdir -p $(HOME)/.claude/rules $(HOME)/.claude/skills
 	$(Q)$(SOFTLINK) $(CURDIR)/claude/settings.json $(HOME)/.claude/settings.json
 	$(Q)for f in $(CURDIR)/rules/*.md; do \
 		$(SOFTLINK) "$$f" $(HOME)/.claude/rules/$$(basename "$$f"); \
 	done
-	$(Q)for f in $(CURDIR)/claude/rules/*.md; do \
-		[ -e "$$f" ] || continue; \
-		$(SOFTLINK) "$$f" $(HOME)/.claude/rules/$$(basename "$$f"); \
+	$(Q)for d in $(CURDIR)/skills/*/; do \
+		$(SOFTLINK) "$$d" $(HOME)/.claude/skills/$$(basename "$$d"); \
+	done
+
+.PHONY: codex
+codex:
+	$(Q)echo "==> codex"
+	$(Q)mkdir -p $(HOME)/.agents/skills
+	$(Q)for d in $(CURDIR)/skills/*/; do \
+		$(SOFTLINK) "$$d" $(HOME)/.agents/skills/$$(basename "$$d"); \
 	done
 
 .PHONY: kiro
