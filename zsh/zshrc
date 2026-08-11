@@ -266,6 +266,10 @@ pypi() {
   open https://www.pypi.org/project/$1
 }
 
+install-ghostty() {
+  infocmp -x xterm-ghostty | ssh $1 -- tic -x -
+}
+
 # macOS VPN utilities
 if [[ "$OSTYPE" == "darwin"* ]]; then
   vpnls() {
