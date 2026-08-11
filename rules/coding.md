@@ -18,9 +18,11 @@
   `# Helper functions`). Code structure should be self-evident
   from naming and grouping.
 - Do comment tricky logic, non-obvious invariants, and
-  workarounds. If you had to think hard about why the code is
-  correct, the next reader will too. Keep these comments short
-  and to a minimum.
+  workarounds. A comment earns its place only when the next
+  reader of that line needs it to avoid a mistake — not because
+  the fix was hard to find. The "why this change exists" you
+  learned while debugging goes in the commit message, not a code
+  comment. Keep any comment short and to a minimum.
 
 ## Testing
 - Tests should test behavior, NOT implementation.
