@@ -1,31 +1,16 @@
 # Coding
 
-- Do NOT use Python for JSON parsing when `jq` would suffice.
-  Reserve Python for complex transformations that need error
-  handling or multi-step logic.
-- Use scripts for mechanical file transformations (renumbering,
-  bulk renames, path updates) instead of generating full file
-  content inline. A 3-line Python script beats rewriting a
-  500-line file and risking a timeout.
-- Never reconstruct markdown via sed pipelines. `grep -v '^$'`
-  strips blank lines and destroys formatting. Use targeted
-  str_replace on the original file.
+- Use `jq` for simple shell JSON queries. For bulk file edits, use a targeted
+  transformation that preserves surrounding content and formatting.
 
-## Comments
-- Your code should be readable without comments. Do NOT narrate
-  your code with comments or docstrings.
-- No organizing comments (`# --- Setup ---`, `# Initialize`,
-  `# Helper functions`). Code structure should be self-evident
-  from naming and grouping.
-- Do comment tricky logic, non-obvious invariants, and
-  workarounds. A comment earns its place only when the next
-  reader of that line needs it to avoid a mistake — not because
-  the fix was hard to find. The "why this change exists" you
-  learned while debugging goes in the commit message, not a code
-  comment. Keep any comment short and to a minimum.
+## Tests
 
-## Testing
-- Tests should test behavior, NOT implementation.
-- Keep tests focused on the most important behaviors. Each test
-  added bloats review diffs, requires maintenance, and costs CI
-  cycles.
+- Use TDD when it helps. Before opening or updating a PR, trim the test diff
+  to the fewest cases that protect the important behavior you changed. Each new
+  case should catch a distinct failure a caller could see. Extend existing
+  coverage first and delete development probes and duplicate cases.
+- Exercise the narrowest supported interface that exposes the behavior. Assert
+  the result, error, state change, or external effect the caller relies on.
+  Check calls, order, or exact text only when they are part of the contract.
+- Reuse fixtures and put repeated setup in the nearest shared fixture. Use
+  fakes at I/O boundaries. Keep case-specific inputs and assertions in the test.
