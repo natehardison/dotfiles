@@ -14,3 +14,12 @@
   Check calls, order, or exact text only when they are part of the contract.
 - Reuse fixtures and put repeated setup in the nearest shared fixture. Use
   fakes at I/O boundaries. Keep case-specific inputs and assertions in the test.
+
+## Pull requests
+
+- Open pull requests as drafts by default. Open a PR as ready for review or
+  mark a draft ready only when the operator explicitly authorizes that action.
+  Request review from a person or team only with explicit operator
+  authorization.
+- Work through automated checks and feedback on the draft. When automation is
+  green, hand the draft back to the operator for their review.
